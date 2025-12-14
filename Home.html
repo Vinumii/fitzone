@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home-Fitzone</title>
+    <link rel="icon" type="image/png" href="/Pictures/WebIcon1.jpeg">
+    <link rel="stylesheet" href="Home.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>FitZone</h1>
+            <h2>-Fitness Center-</h2>
+            <p>For a healthy life...</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="Program.html">Program</a></li>
+                <li><a href="Membership.html">Membership</a></li>
+                <li><a href="Timetable.html">Timetable</a></li>
+                <li><a href="Trainers.html">Trainers</a></li>
+                <li><a href="Aboutus.html">Aboutus</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="LoginForm.html" class="login-btn">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+<div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search...">
+    <button onclick="searchWebsite()">Search</button>
+</div>
+
+<script>
+    function searchWebsite() {
+        let query = document.getElementById("searchInput").value.toLowerCase().trim();
+        let pages = {
+            "home": "Home.html",
+            "program": "Program.html",
+            "membership": "Membership.html",
+            "timetable": "Timetable.html",
+            "trainers": "Trainers.html",
+            "about us": "Aboutus.html",
+            "contact": "contact.html",
+            "login": "LoginForm.html",
+            "appointment": "LoginForm.html",
+            "bmi": "Home.html#bmiCalculator",
+            "blog": "BlogPosts.php",
+            "customer reviews": "Home.html#customerReviews",
+            "services": "Home.html#services",
+            "gym equipment": "Home.html#equipment"
+        };
+        for (let key in pages) {
+            if (query.includes(key)) {
+                window.location.href = pages[key];
+                return;
+            }
+        }
+        alert("No results found. Try searching for something else.");
+    }
+</script>
+
+    <main>
+        <section class="banner">
+            <div class="content">
+                <h2>LET'S MAKE YOUR DREAM BODY</h2>
+                <p>The best choice for your healthy life...</p>
+                
+                <button id="AppoinmentButton">APPOINTMENT</button>
+                <script>
+                    document.getElementById("AppoinmentButton").addEventListener("click", function() {
+                        window.location.href = "/LoginForm.html";
+                    });
+                </script>
+
+                <button id="ContactButton">CONTACT</button>
+                <script>
+                    document.getElementById("ContactButton").addEventListener("click", function() {
+                        window.location.href = "/contact.html";
+                    });
+                </script>
+            </div>
+        </section>
+    </main>
+
+    <div class="services-container" id="services">
+        <h1 class="services-title">SERVICES</h1>
+        <div class="service-item">
+            <div class="icon"><i class="fas fa-dumbbell"></i></div>
+            <h2>Body Composition Analysis</h2>
+            <p>Track your progress with our Body Composition Analysis service. Using advanced tools, we measure body fat percentage, muscle mass, and other key metrics to provide you with detailed insights into your fitness journey. This helps you understand your body better and make informed decisions about your training.</p>
+        </div>
+        <div class="service-item">
+            <div class="icon"><i class="fas fa-weight-scale"></i></div>
+            <h2>Injury Rehabilitation</h2>
+            <p>Recover faster with our Injury Rehabilitation service. Our experienced trainers and physiotherapists will guide you through rehabilitation exercises designed to improve mobility, strengthen muscles, and prevent further injuries. This service helps you get back to your workouts safely and effectively.</p>
+        </div>
+        <div class="service-item">
+            <div class="icon"><i class="fas fa-shake"></i></div>
+            <h2>Juice & Supplement Bar</h2>
+            <p>We offer a wide range of freshly made juices, smoothies, and supplements designed to support your fitness goals. Whether you're looking for a protein boost, post-workout recovery, or a healthy energy lift, our bar provides high-quality, nutritious options to complement your fitness routine and keep you feeling energized.</p>
+        </div>
+    </div>
+
+    <div class="container" id="equipment">
+        <h1>STATE OF THE ART EQUIPMENT</h1>
+        <p>Let's get in shape together.Our gym features state-of-the-art equipment to provide you with the best tools for effective and efficient workouts, ensuring optimal results and a top-tier fitness experience.</p>
+        <div class="image-grid">
+            <img src="/Pictures/GymEquipment1.jpeg" alt="Training Image 1">
+            <img src="/Pictures/GymEquipment2.jpeg" alt="Training Image 2">
+            <img src="/Pictures/GymEquipment3.jpeg" alt="Training Image 3">
+            <img src="/Pictures/GymEquipment4.jpeg" alt="Training Image 4">
+            <img src="/Pictures/GymEquipment5.jpeg" alt="Training Image 5">
+        </div>
+    </div>
+    <br><br><br>
+
+    <div class="container1" id="customerReviews">
+        <h1>CUSTOMER REVIEWS</h1>
+        <div class="program-card">
+            <h2>-Isuru Sidath-</h2>
+            <p>"FitZone has completely transformed my fitness journey! The trainers are professional, and the equipment is top-notch. I feel more energetic and confident than ever before. Highly recommend this place to anyone looking to get fit!"</p>
+        </div>
+        <div class="program-card">
+            <h2>-Imasha Perera-</h2>
+            <p>"FitZone is more than just a gym; it's a community. The trainers are knowledgeable and always ready to help. The equipment is modern, and the facilities are always clean. I’ve seen great progress since I joined!"</p>
+        </div>
+        <div class="program-card">
+            <h2>-Dinithi Liyanage-</h2>
+            <p>"I love the variety of classes and the friendly atmosphere at FitZone. The personalized training has helped me achieve my goals faster, and the staff always motivates me to push harder. It's the best gym I've been to!"</p>
+        </div>
+    </div>
+    <br><br>
+
+    <div class="container" id="bmiCalculator">     
+        <h1>BMI CALCULATOR</h1>
+        <label for="weight">Weight (kg):</label>
+        <input type="number" id="weight" placeholder="Enter weight">
+        <br><br>
+
+        <label for="height">Height (cm):</label>
+        <input type="number" id="height" placeholder="Enter height"><br><br>
+
+        <button onclick="calculateBMI()">Calculate BMI</button><br>
+
+        <p class="result" id="bmiResult"></p>
+    </div>
+
+    <script>
+        function calculateBMI() {
+            let weight = parseFloat(document.getElementById("weight").value);
+            let height = parseFloat(document.getElementById("height").value) / 100; // Convert cm to meters
+
+            if (!weight || !height || height <= 0) {
+                alert("Please enter valid weight and height!");
+                return;
+            }
+
+            let bmi = weight / (height * height);
+            let category = "";
+
+            if (bmi < 18.5) {
+                category = "Underweight";
+            } else if (bmi >= 18.5 && bmi < 24.9) {
+                category = "Normal weight";
+            } else if (bmi >= 25 && bmi < 29.9) {
+                category = "Overweight";
+            } else {
+                category = "Obese";
+            }
+
+            document.getElementById("bmiResult").innerHTML = `Your BMI: ${bmi.toFixed(1)} - ${category}`;
+        }
+    </script>
+    <br><br>
+
+    <div class="container">
+    <h1>VIEW OUR BLOG</h1>
+    <section class="banner">
+        <button id="blogButton">---------VIEW OUR BLOG----------</button>
+    </section>
+    
+    <script>
+        document.getElementById("blogButton").addEventListener("click", function() {
+            window.location.href = "/BlogPosts.php";
+        });
+    </script>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <p>Clean & Safe | Professional Instructors | Supplement Bar</p>
+        </div>
+        <div class="social-media">
+            <p>Follow us on: <a href="https://www.instagram.com/accounts/login/" target="_blank" style="text-decoration: none; color: inherit;">Instagram</a></p>
+            <p>© 2025, FitZone Fitness Center. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+</body>
+</html>

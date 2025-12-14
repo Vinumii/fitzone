@@ -1,0 +1,83 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" href="CustomerDashboard.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <h2>Customer Panel</h2>
+        <a href="#membership-selection">Choose Membership</a>
+        <a href="#purchased-memberships">Your Memberships</a>
+        <a href="#book-appointment">Book Appointment</a>
+        <a href="#your-appointments">Your Appointments</a>
+        <a href="logout.php">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1>Welcome to Your Dashboard!</h1>
+        <p>You have successfully logged in as a customer.</p>
+
+        <!-- Membership Selection Form -->
+        <h2 id="membership-selection">Choose Your Membership</h2>
+        <form action="purchase_membership.php" method="POST">
+            <select name="membership" required>
+                <option value="">Select a Membership</option>
+                <option value="Silver - 1 Month|10000">Silver - 1 Month (Rs. 10,000)</option>
+                <option value="Silver - 3 Months|30000">Silver - 3 Months (Rs. 30,000)</option>
+                <option value="Silver - 6 Months|40000">Silver - 6 Months (Rs. 40,000)</option>
+                <option value="Gold - Annual|48000">Gold - Annual (Rs. 48,000)</option>
+                <option value="Platinum - Gents|65000">Platinum - Gents Annual (Rs. 65,000)</option>
+                <option value="Platinum - Ladies|55000">Platinum - Ladies Annual (Rs. 55,000)</option>
+                <option value="Platinum - Couple|85000">Platinum - Couple Annual (Rs. 85,000)</option>
+            </select>
+            <button type="submit">Buy</button>
+        </form>
+
+        <!-- Display Purchased Memberships -->
+        <h2 id="purchased-memberships">Your Purchased Memberships</h2>
+        <iframe src="fetch_memberships.php" width="100%" height="200px" style="border: none;"></iframe>
+
+        <!-- Book Appointment -->   
+        <h2 id="book-appointment">Book a Gym Service Appointment</h2>
+        <form action="book_appointment.php" method="POST">
+            <label for="service">Select Service:</label>
+            <select name="service" id="service" required>
+                <option value="Fitness Programs">Fitness Programs</option>
+                <option value="Personalized Training">Personalized Training</option>
+                <option value="Group Classes">Group Classes</option>
+                <option value="Nutrition Counseling">Nutrition Counseling</option>
+                <option value="Cardio">Cardio</option>
+                <option value="Strength Training">Strength Training</option>
+            </select>
+
+            <label for="trainer">Select Trainer:</label>
+            <select name="trainer" id="trainer" required>
+                <option value="Mr. Akila Wijesinghe">Mr. Akila Wijesinghe</option>
+                <option value="Mr. Ravindra Perera">Mr. Ravindra Perera</option>
+                <option value="Mr. Thilina Fernando">Mr. Thilina Fernando</option>
+            </select>
+
+            <label for="date">Select Date:</label>
+            <input type="date" name="date" id="date" required>
+
+            <label for="time">Select Time:</label>
+            <input type="time" name="time" id="time" required>
+
+            <button type="submit">Book Appointment</button>
+        </form>
+
+        <!-- Show Appointments -->
+        <h2 id="your-appointments">Your Appointments</h2>
+        <iframe src="fetch_appointments.php" width="100%" height="300px" style="border: none;"></iframe>
+
+        <a href="logout.php" class="logout-btn">Logout</a>
+    </div>
+
+</body>
+</html>

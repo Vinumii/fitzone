@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="AdminDashboard.css">
+
+    <script>
+        function deleteUser(id, userType) {
+            if (confirm("Are you sure you want to delete this user?")) {
+                let formData = new FormData();
+                formData.append("id", id);
+                formData.append("userType", userType);
+
+                fetch("delete_user.php", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                    location.reload();
+                })
+                .catch(error => console.error("Error:", error));
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <h2>Admin Panel</h2>
+        <a href="#create-staff">Create Staff</a>
+        <a href="#customer-inquiries">Customer Inquiries</a>
+        <a href="#customer-memberships">Purchased Memberships</a>
+        <a href="#customer-appointments">Customer Appointments</a>
+        <a href="#manage-users">Manage Users</a>
+        <a href="logout.php">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1>Welcome to Your Dashboard!</h1>
+        <p>You have successfully logged in as an admin.</p>
+
+        <!-- New Staff Account Creation Form -->
+        <h2 id="create-staff">Create Staff Account</h2>
+        <form action="create_staff.php" method="POST">
+            <input type="text" name="staff_username" placeholder="Enter Staff Username" required>
+            <input type="password" name="staff_password" placeholder="Enter Staff Password" required>
+            <button type="submit">Create Staff</button>
+        </form>
+
+        <!-- Show Customer Inquiries Section -->
+        <h2 id="customer-inquiries">Customer Inquiries</h2>
+        <iframe src="fetch_inquiries.php" width="100%" height="400px" style="border: none;"></iframe>
+
+        <!-- Show Customer Purchased Memberships Section -->
+        <h2 id="customer-memberships">Customer Purchased Memberships</h2>
+        <iframe src="fetch_all_memberships.php" width="100%" height="400px" style="border: none;"></iframe>
+
+        <!-- Show Customer Appointments Section -->
+        <h2 id="customer-appointments">All Customer Appointments</h2>
+        <iframe src="fetch_all_appointments.php" width="100%" height="400px" style="border: none;"></iframe>
+
+        <!-- Show and Manage Customers, Staff -->
+        <h2 id="manage-users">Manage Users</h2>
+        <iframe src="fetch_users.php" width="100%" height="400px" style="border: none;"></iframe>
+        
+    </div>
+
+</body>
+</html>

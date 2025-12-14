@@ -1,0 +1,144 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    padding: 15px 0;
+    z-index: 1000;
+    animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+nav {
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+nav li {
+    display: inline;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 10px 15px;
+    transition: color 0.3s ease, transform 0.3s;
+}
+
+nav a:hover {
+    color: #f00;
+    transform: scale(1.1);
+}
+
+.container {
+    position: relative;
+    max-width: 1000px;
+    margin: 100px auto 0; 
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    transition: transform 0.3s;
+}
+
+h1:hover {
+    transform: scale(1.05);
+}
+
+p {
+    font-size: 1.2em;
+    line-height: 1.5;
+    color: #C5C6C7;
+    transition: color 0.3s;
+}
+
+p:hover {
+    color: white;
+}
+
+.highlight {
+    background-color: #d00;
+    color: white;
+    padding: 5px;
+    transition: background-color 0.3s;
+}
+
+.highlight:hover {
+    background-color: #a00;
+}
+
+.limited {
+    font-size: 1.5rem;
+    color: white;
+    background-color: #d00;
+    padding: 5px;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.limited:hover {
+    background-color: #a00;
+    transform: scale(1.05);
+}
+
+.image-gallery {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeIn 1.5s ease-in forwards;
+}
+
+.image-item {
+    flex: 1;
+    max-width: 48%;
+    transition: transform 0.3s;
+}
+
+.image-item:hover {
+    transform: scale(1.05);
+}
+
+.image-item img {
+    width: 100%;
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.image-item img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+}
+

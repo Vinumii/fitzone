@@ -1,0 +1,253 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #222;
+    color: #fff;
+    margin: 0;
+    transition: background-color 0.5s ease-in-out;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #333;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.logo h1, .logo h2 {
+    margin: 0;
+    transition: transform 0.3s;
+}
+
+.logo h1:hover, .logo h2:hover {
+    transform: scale(1.1);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s, transform 0.3s;
+}
+
+nav a:hover {
+    color: #f00;
+    transform: scale(1.1);
+}
+
+.search-container {
+    text-align: center;
+    margin: 20px 0;
+}
+.search-container input {
+    width: 60%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+.search-container button {
+    padding: 10px 15px;
+    background-color: #f00;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.banner {
+    background: url('Pictures/backgroundimage1.jpeg') no-repeat center center/cover;
+    padding: 100px 20px;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.banner .content {
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.banner .content:hover {
+    transform: scale(1.05);
+}
+
+h2 {
+    font-size: 48px;
+    color: #ff0000;
+    transition: color 0.3s;
+}
+
+button {
+    background-color: #f00;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+button:hover {
+    background-color: #d00;
+    transform: scale(1.1);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #333;
+    transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+footer:hover {
+    background-color: #444;
+    transform: translateY(-5px);
+}
+
+button:focus {
+    color: white;
+    outline: none;
+}
+
+.services-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.services-title {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: white;
+    animation: slideIn 1s ease-in-out;
+}
+
+.service-item {
+    background-color: #333;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 10px 0;
+    transition: transform 0.3s;
+}
+
+.service-item:hover {
+    transform: translateY(-10px);
+}
+
+.container {
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    transition: color 0.3s;
+}
+
+h1:hover {
+    color: #ff0000;
+}
+
+p {
+    font-size: 1.2em;
+    margin-bottom: 40px;
+    transition: color 0.3s;
+}
+
+p:hover {
+    color: #ddd;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 150px;
+}
+
+.image-grid img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+.image-grid img:hover {
+    transform: scale(1.1);
+}
+
+.container1 {
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+}
+
+.program-card {
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px 0;
+    transition: transform 0.3s;
+}
+
+.program-card:hover {
+    transform: scale(1.05);
+}
+
+.image-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.image-item {
+    margin: 10px;
+    transition: transform 0.3s;
+}
+
+.image-item img {
+    max-width: 300px;
+    height: auto;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.image-item img:hover {
+    transform: scale(1.1);
+}
+
+.login-btn {
+    background-color: #ff0000;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.login-btn:hover {
+    background-color: #d00000;
+    transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
